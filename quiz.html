@@ -1,0 +1,1554 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Descubra sua Trilha | Royal Académie de Montbrison</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            color: #e0e0e0;
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* SPLASH SCREEN */
+        .splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            animation: splashOut 0.8s ease 2.5s forwards;
+        }
+
+        .splash-logo {
+            max-width: 300px;
+            height: auto;
+            animation: splashGlow 1.5s ease-in-out infinite;
+        }
+
+        @keyframes splashGlow {
+            0%, 100% {
+                opacity: 0.7;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.05);
+            }
+        }
+
+        @keyframes splashOut {
+            from {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            to {
+                opacity: 0;
+                transform: translateY(-100%);
+                pointer-events: none;
+            }
+        }
+
+        .screen {
+            display: none;
+            animation: fadeInSlide 0.6s ease-in;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeInSlide {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                text-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+            }
+            50% {
+                text-shadow: 0 0 25px rgba(212, 175, 55, 0.6);
+            }
+        }
+
+        @keyframes glowHonoris {
+            0%, 100% {
+                text-shadow: 0 0 10px rgba(45, 80, 22, 0.4), 0 0 20px rgba(139, 115, 85, 0.2);
+            }
+            50% {
+                text-shadow: 0 0 25px rgba(45, 80, 22, 0.6), 0 0 35px rgba(139, 115, 85, 0.4);
+            }
+        }
+
+        @keyframes glowVeritas {
+            0%, 100% {
+                text-shadow: 0 0 10px rgba(30, 58, 138, 0.4), 0 0 20px rgba(212, 175, 55, 0.2);
+            }
+            50% {
+                text-shadow: 0 0 25px rgba(30, 58, 138, 0.6), 0 0 35px rgba(212, 175, 55, 0.4);
+            }
+        }
+
+        @keyframes glowLumen {
+            0%, 100% {
+                text-shadow: 0 0 10px rgba(157, 78, 221, 0.4), 0 0 20px rgba(192, 192, 192, 0.2);
+            }
+            50% {
+                text-shadow: 0 0 25px rgba(157, 78, 221, 0.6), 0 0 35px rgba(192, 192, 192, 0.4);
+            }
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: -1000px 0;
+            }
+            100% {
+                background-position: 1000px 0;
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.4);
+            }
+            50% {
+                box-shadow: 0 0 0 10px rgba(212, 175, 55, 0);
+            }
+        }
+
+        @keyframes ripple {
+            to {
+                opacity: 0;
+                transform: scale(2);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes starFall {
+            0% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(100vh) scale(0.5);
+            }
+        }
+
+        @keyframes twinkle {
+            0%, 100% {
+                opacity: 0.3;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.2);
+            }
+        }
+
+        @keyframes sparkle {
+            0% {
+                opacity: 1;
+                transform: scale(1) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(0) rotate(360deg);
+            }
+        }
+
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 500;
+        }
+
+        .particle {
+            position: absolute;
+            pointer-events: none;
+        }
+
+        .star {
+            width: 12px;
+            height: 12px;
+            animation: starFall 3s ease-in forwards;
+            filter: drop-shadow(0 0 6px rgba(212, 175, 55, 0.9));
+        }
+
+        .sparkle-burst {
+            width: 20px;
+            height: 20px;
+            animation: sparkle 1.5s ease-out forwards;
+            filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.8));
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-top: 30px;
+        }
+
+        .logo-img {
+            max-width: 200px;
+            height: auto;
+            margin-bottom: 20px;
+        }
+
+        .main-title {
+            font-family: 'Cinzel', serif;
+            font-size: 42px;
+            color: #d4af37;
+            margin-bottom: 10px;
+            letter-spacing: 3px;
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        .heritage {
+            font-size: 16px;
+            color: #c9a227;
+            margin-bottom: 30px;
+            font-style: italic;
+            letter-spacing: 2px;
+        }
+
+        .divider {
+            width: 100px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #d4af37, transparent);
+            margin: 20px auto;
+        }
+
+        .welcome-content {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .welcome-content p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #c0c0c0;
+            margin-bottom: 15px;
+        }
+
+        .trilhas-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 25px;
+            margin: 50px 0;
+            padding: 30px 0;
+        }
+
+        .trilha-card {
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .trilha-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .trilha-image {
+            width: 100%;
+            height: 250px;
+            object-fit: contain;
+            margin-bottom: 15px;
+            transition: filter 0.3s ease;
+        }
+
+        .trilha-card.honoris:hover .trilha-image {
+            filter: drop-shadow(0 0 20px rgba(45, 80, 22, 0.6)) drop-shadow(0 0 10px rgba(139, 115, 85, 0.4));
+        }
+
+        .trilha-card.veritas:hover .trilha-image {
+            filter: drop-shadow(0 0 20px rgba(30, 58, 138, 0.6)) drop-shadow(0 0 10px rgba(212, 175, 55, 0.4));
+        }
+
+        .trilha-card.lumen:hover .trilha-image {
+            filter: drop-shadow(0 0 20px rgba(157, 78, 221, 0.6)) drop-shadow(0 0 10px rgba(192, 192, 192, 0.4));
+        }
+
+        .trilha-name {
+            font-family: 'Cinzel', serif;
+            font-size: 18px;
+            color: #d4af37;
+            margin-bottom: 5px;
+        }
+
+        .trilha-lema-small {
+            font-size: 12px;
+            color: #b8b8b8;
+            letter-spacing: 1px;
+        }
+
+        /* MODAL */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            border: 2px solid #d4af37;
+            padding: 40px;
+            border-radius: 4px;
+            max-width: 700px;
+            max-height: 80vh;
+            overflow-y: auto;
+            animation: slideIn 0.3s ease;
+            position: relative;
+        }
+
+        .modal-content.honoris {
+            border-color: #2d5016;
+            box-shadow: 0 0 30px rgba(45, 80, 22, 0.5), inset 0 0 20px rgba(45, 80, 22, 0.2);
+        }
+
+        .modal-content.veritas {
+            border-color: #1e3a8a;
+            box-shadow: 0 0 30px rgba(30, 58, 138, 0.5), inset 0 0 20px rgba(30, 58, 138, 0.2);
+        }
+
+        .modal-content.lumen {
+            border-color: #9d4edd;
+            box-shadow: 0 0 30px rgba(157, 78, 221, 0.5), inset 0 0 20px rgba(157, 78, 221, 0.2);
+        }
+
+        .modal-title.honoris {
+            color: #2d5016;
+            text-shadow: 0 0 20px rgba(45, 80, 22, 0.4);
+        }
+
+        .modal-title.veritas {
+            color: #1e3a8a;
+            text-shadow: 0 0 20px rgba(30, 58, 138, 0.4);
+        }
+
+        .modal-title.lumen {
+            color: #9d4edd;
+            text-shadow: 0 0 20px rgba(157, 78, 221, 0.4);
+        }
+
+        .modal-close {
+            position: absolute;
+            right: 20px;
+            top: 20px;
+            font-size: 28px;
+            cursor: pointer;
+            color: #d4af37;
+            transition: transform 0.2s;
+        }
+
+        .modal-close:hover {
+            transform: rotate(90deg);
+        }
+
+        .modal-title {
+            font-family: 'Cinzel', serif;
+            font-size: 32px;
+            color: #d4af37;
+            margin-bottom: 10px;
+            margin-top: 20px;
+        }
+
+        .modal-lema {
+            font-size: 14px;
+            color: #c9a227;
+            margin-bottom: 30px;
+            letter-spacing: 1px;
+        }
+
+        .modal-desc {
+            font-size: 15px;
+            line-height: 1.8;
+            color: #c0c0c0;
+            margin-bottom: 40px;
+            text-align: justify;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        /* BOTÕES */
+        button {
+            background: linear-gradient(135deg, #d4af37 0%, #c9a227 100%);
+            color: #0a0a0a;
+            border: none;
+            padding: 14px 40px;
+            font-size: 16px;
+            font-family: 'Cinzel', serif;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            letter-spacing: 1px;
+            font-weight: 600;
+            text-transform: uppercase;
+            position: relative;
+            overflow: hidden;
+        }
+
+        button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+        }
+
+        button:active::before {
+            animation: ripple 0.6s ease-out;
+        }
+
+        button:hover {
+            background: linear-gradient(135deg, #e8c547 0%, #d4af37 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4);
+            animation: pulse 1.5s infinite;
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .btn-start {
+            margin-top: 30px;
+        }
+
+        /* NOME INPUT */
+        .name-section {
+            background: rgba(212, 175, 55, 0.08);
+            border: 1px solid #d4af37;
+            padding: 30px;
+            border-radius: 4px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .name-label {
+            font-family: 'Cinzel', serif;
+            font-size: 18px;
+            color: #d4af37;
+            margin-bottom: 15px;
+            display: block;
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        #playerName {
+            width: 100%;
+            max-width: 400px;
+            padding: 12px 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 2px solid #d4af37;
+            color: #e0e0e0;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 16px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        #playerName:focus {
+            outline: none;
+            background: rgba(0, 0, 0, 0.5);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+        }
+
+        #playerName::placeholder {
+            color: #808080;
+        }
+
+        /* QUIZ */
+        .quiz-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(212, 175, 55, 0.2);
+            border-radius: 3px;
+            margin-bottom: 30px;
+            overflow: hidden;
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #d4af37, #c9a227);
+            transition: width 0.4s ease;
+            border-radius: 3px;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+        }
+
+        .question-number {
+            font-family: 'Cinzel', serif;
+            font-size: 14px;
+            color: #d4af37;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            animation: fadeInDown 0.5s ease;
+        }
+
+        .question-text {
+            font-family: 'Cinzel', serif;
+            font-size: 28px;
+            color: #d4af37;
+            margin-bottom: 40px;
+            line-height: 1.4;
+            text-align: center;
+            animation: fadeInDown 0.6s ease;
+        }
+
+        .answers {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .answer-btn {
+            background: rgba(212, 175, 55, 0.12);
+            border: 2px solid #d4af37;
+            color: #f5f5f5;
+            padding: 20px;
+            text-align: left;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            font-size: 15px;
+            font-family: 'Cormorant Garamond', serif;
+            line-height: 1.6;
+            position: relative;
+            animation: fadeInDown 0.5s ease backwards;
+        }
+
+        .answer-btn:nth-child(1) { animation-delay: 0.1s; }
+        .answer-btn:nth-child(2) { animation-delay: 0.2s; }
+        .answer-btn:nth-child(3) { animation-delay: 0.3s; }
+        .answer-btn:nth-child(4) { animation-delay: 0.4s; }
+        .answer-btn:nth-child(5) { animation-delay: 0.5s; }
+
+        .answer-btn:hover {
+            background: rgba(212, 175, 55, 0.2);
+            transform: translateX(10px);
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.2);
+        }
+
+        .answer-btn.selected {
+            background: rgba(212, 175, 55, 0.3);
+            border-color: #e8c547;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+            animation: pulse 0.6s ease;
+        }
+
+        .answer-btn.disabled {
+            opacity: 0.4;
+            pointer-events: none;
+            cursor: not-allowed;
+        }
+
+        .answer-btn strong {
+            color: #d4af37;
+            font-weight: 600;
+            background: linear-gradient(90deg, #d4af37 0%, #e8c547 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shimmer 3s infinite;
+            background-size: 1000px 100%;
+        }
+
+        /* RESULTADO */
+        .result-container {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .result-header {
+            margin: 40px 0;
+            animation: fadeInSlide 0.8s ease;
+        }
+
+        .trilha-title {
+            font-family: 'Cinzel', serif;
+            font-size: 48px;
+            color: #d4af37;
+            margin-bottom: 10px;
+            letter-spacing: 3px;
+        }
+
+        .trilha-title.honoris {
+            animation: glowHonoris 2s ease-in-out infinite;
+        }
+
+        .trilha-title.veritas {
+            animation: glowVeritas 2s ease-in-out infinite;
+        }
+
+        .trilha-title.lumen {
+            animation: glowLumen 2s ease-in-out infinite;
+        }
+
+        .trilha-lema {
+            font-size: 16px;
+            color: #c9a227;
+            margin-bottom: 30px;
+            font-style: italic;
+            letter-spacing: 2px;
+        }
+
+        .result-description {
+            background: rgba(212, 175, 55, 0.05);
+            border-left: 3px solid #d4af37;
+            padding: 30px;
+            margin: 40px 0;
+            font-size: 16px;
+            line-height: 1.8;
+            text-align: left;
+            border-radius: 2px;
+            animation: fadeInSlide 0.8s ease 0.2s backwards;
+        }
+
+/* SEÇÃO DE PLAYLIST */
+        .playlist-section {
+            margin: 40px 0;
+            animation: fadeInSlide 0.8s ease 0.4s backwards;
+        }
+
+        .section-title {
+            font-family: 'Cinzel', serif;
+            font-size: 20px;
+            color: #d4af37;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            opacity: 0;
+            animation: fadeInSlide 0.8s ease forwards;
+        }
+
+        .playlist-container {
+            background: rgba(212, 175, 55, 0.05);
+            border: 1px solid #d4af37;
+            padding: 20px;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .playlist-container iframe {
+            max-width: 100%;
+        }
+
+        /* RESUMO DE RESPOSTAS */
+        .answers-summary {
+            background: rgba(212, 175, 55, 0.08);
+            border: 1px solid #d4af37;
+            padding: 20px;
+            border-radius: 4px;
+            margin: 40px 0;
+            animation: fadeInSlide 0.8s ease 0.5s backwards;
+        }
+
+        .summary-header {
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: 'Cinzel', serif;
+            color: #d4af37;
+            font-size: 16px;
+            user-select: none;
+            transition: all 0.3s ease;
+        }
+
+        .summary-header:hover {
+            color: #e8c547;
+        }
+
+        .summary-toggle {
+            display: inline-block;
+            transition: transform 0.3s ease;
+            font-size: 20px;
+        }
+
+        .summary-toggle.open {
+            transform: rotate(180deg);
+        }
+
+        .summary-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .summary-content.open {
+            max-height: 1000px;
+        }
+
+        .answer-item {
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            text-align: left;
+        }
+
+        .answer-item:last-child {
+            border-bottom: none;
+        }
+
+        .answer-item-q {
+            font-size: 13px;
+            color: #d4af37;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .answer-item-a {
+            font-size: 14px;
+            color: #c0c0c0;
+            line-height: 1.5;
+        }
+
+        .true-forms {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .true-form {
+            background: rgba(212, 175, 55, 0.08);
+            border: 1px solid #d4af37;
+            padding: 20px;
+            border-radius: 4px;
+            animation: fadeInSlide 0.8s ease backwards;
+            transition: all 0.3s ease;
+        }
+
+        .true-form:hover {
+            background: rgba(212, 175, 55, 0.12);
+            transform: translateY(-5px);
+        }
+
+        .true-form h4 {
+            color: #d4af37;
+            margin-bottom: 8px;
+            font-family: 'Cinzel', serif;
+            font-size: 16px;
+        }
+
+        .true-form p {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #b8b8b8;
+        }
+
+        .countries {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .country-card {
+            background: rgba(212, 175, 55, 0.08);
+            border: 1px solid #d4af37;
+            padding: 20px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            animation: fadeInSlide 0.8s ease backwards;
+        }
+
+        .country-card:hover {
+            background: rgba(212, 175, 55, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .country-card h4 {
+            color: #d4af37;
+            margin-bottom: 8px;
+            font-family: 'Cinzel', serif;
+            font-size: 16px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 50px;
+            flex-wrap: wrap;
+        }
+
+        .action-buttons button {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .footer-text {
+            text-align: center;
+            margin-top: 60px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            font-size: 13px;
+            color: #707070;
+        }
+
+        @media (max-width: 768px) {
+            .trilhas-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .true-forms {
+                grid-template-columns: 1fr;
+            }
+
+            .countries {
+                grid-template-columns: 1fr;
+            }
+
+            .wrapped-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .main-title {
+                font-size: 32px;
+            }
+
+            .question-text {
+                font-size: 22px;
+            }
+
+            .trilha-title {
+                font-size: 36px;
+            }
+
+            .modal-content {
+                max-width: 90%;
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- SPLASH SCREEN -->
+    <div class="splash-screen" id="splashScreen">
+        <img src="https://i.imgur.com/7G9Tsb3.png" alt="Royal Académie de Montbrison" class="splash-logo">
+    </div>
+
+    <!-- PARTÍCULAS -->
+    <div class="particles" id="particles"></div>
+
+    <div class="container">
+        <!-- TELA INICIAL -->
+        <div id="welcomeScreen" class="screen active">
+            <div class="header">
+                <img src="https://i.imgur.com/7G9Tsb3.png" alt="Royal Académie de Montbrison" class="logo-img" id="logoImg">
+                <div class="divider"></div>
+            </div>
+
+            <div class="welcome-content">
+                <h1 class="main-title">Descubra sua Trilha</h1>
+                
+                <p style="margin-bottom: 30px; margin-top: 30px;">Esse quiz vai ajudá-lo a descobrir qual trilha da Royal Académie de Montbrison combina com a personalidade e valores do seu personagem. Você pode fazer quantas vezes quiser para te ajudar a pensar no seu desenvolvimento.</p>
+
+                <div class="trilhas-grid">
+                    <div class="trilha-card honoris" onclick="openModal('honoris')">
+                        <img src="https://i.imgur.com/bhZYszi.jpeg" alt="Honoris" class="trilha-image">
+                        <div class="trilha-name">HONORIS</div>
+                        <div class="trilha-lema-small">FORTITUDO • DISCIPLINA • HONOR</div>
+                    </div>
+                    <div class="trilha-card veritas" onclick="openModal('veritas')">
+                        <img src="https://i.imgur.com/y0hUdXU.png" alt="Veritas" class="trilha-image">
+                        <div class="trilha-name">VERITAS</div>
+                        <div class="trilha-lema-small">RATIO • ORDO + DIPLOMACIA</div>
+                    </div>
+                    <div class="trilha-card lumen" onclick="openModal('lumen')">
+                        <img src="https://i.imgur.com/NaToiB9.jpeg" alt="Lumen" class="trilha-image">
+                        <div class="trilha-name">LUMEN</div>
+                        <div class="trilha-lema-small">ARS + INSPIRATIO • INFLUENTIA</div>
+                    </div>
+                </div>
+
+                <button onclick="scrollToName()" class="btn-start">COMEÇAR QUIZ</button>
+            </div>
+        </div>
+
+        <!-- MODAIS DAS TRILHAS -->
+        <div id="trilhaModal" class="modal">
+            <div class="modal-content" id="modalContent">
+                <span class="modal-close" onclick="closeModal()">&times;</span>
+                <h2 class="modal-title" id="modalTitle"></h2>
+                <div class="modal-lema" id="modalLema"></div>
+                <p class="modal-desc" id="modalDesc"></p>
+                <div class="modal-buttons">
+                    <button onclick="closeModal()">FECHAR</button>
+                    <button onclick="proceedToQuiz()">INICIAR QUIZ</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- TELA DE NOME -->
+        <div id="nameScreen" class="screen">
+            <div class="header">
+                <img src="https://i.imgur.com/7G9Tsb3.png" alt="Royal Académie de Montbrison" class="logo-img">
+                <div class="main-title">Descubra sua Trilha</div>
+            </div>
+
+            <div class="welcome-content">
+                <div class="name-section">
+                    <label class="name-label">Qual é o seu nome?</label>
+                    <input type="text" id="playerName" placeholder="Digite seu nome" onkeypress="if(event.key==='Enter') startQuiz()">
+                    <button onclick="startQuiz()" style="margin-top: 20px;">COMEÇAR QUIZ</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- TELA DO QUIZ -->
+        <div id="quizScreen" class="screen">
+            <div class="header">
+                <img src="https://i.imgur.com/7G9Tsb3.png" alt="Royal Académie de Montbrison" class="logo-img" style="max-width: 150px;">
+            </div>
+
+            <div class="quiz-header">
+                <div class="progress-bar">
+                    <div id="progressFill" class="progress-fill"></div>
+                </div>
+                <div class="question-number" id="questionCounter">Pergunta 1 de 7</div>
+            </div>
+
+            <button id="backBtn" onclick="previousQuestion()" style="position: absolute; top: 20px; left: 20px; background: rgba(212, 175, 55, 0.2); border: 1px solid #d4af37; padding: 10px 15px; border-radius: 4px; cursor: pointer; transition: all 0.3s ease; display: none;">
+                ← Voltar
+            </button>
+
+            <div class="question-text" id="questionText"></div>
+            <div class="answers" id="answersContainer"></div>
+        </div>
+
+        <!-- TELA DE RESULTADO -->
+        <div id="resultScreen" class="screen">
+            <div class="header">
+                <img src="https://i.imgur.com/7G9Tsb3.png" alt="Royal Académie de Montbrison" class="logo-img" style="max-width: 150px;">
+            </div>
+
+            <div class="result-container">
+                <div class="result-header">
+                    <div class="trilha-title" id="trilhaName"></div>
+                    <div class="trilha-lema" id="trilhaLema"></div>
+                </div>
+
+                <div class="result-description" id="trilhaDesc"></div>
+
+
+
+                <!-- PLAYLIST -->
+                <div class="playlist-section">
+                    <div class="section-title">🎵 Playlist da Trilha</div>
+                    <div class="playlist-container" id="playlistContainer"></div>
+                </div>
+
+                <!-- RESUMO DE RESPOSTAS -->
+                <div class="answers-summary">
+                    <div class="summary-header" onclick="toggleSummary()">
+                        <span>Suas Respostas</span>
+                        <span class="summary-toggle" id="summaryToggle">▼</span>
+                    </div>
+                    <div class="summary-content" id="summaryContent"></div>
+                </div>
+
+                <div class="section-title">Personagens desta Trilha</div>
+                <div class="true-forms" id="trueForms"></div>
+
+                <div class="section-title">Ideias de Países</div>
+                <div class="countries" id="countries"></div>
+
+                <div class="action-buttons">
+                    <button onclick="shareResult()">COMPARTILHAR RESULTADO</button>
+                    <button onclick="restartQuiz()" style="background: rgba(212, 175, 55, 0.1); border: 2px solid #d4af37; color: #d4af37;">FAZER NOVAMENTE</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ===== PLAYLISTS DO SPOTIFY =====
+        const playlists = {
+            honoris: `<iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/playlist/09Dru2fBKICWHjNodsV3GV?utm_source=generator" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`,
+            veritas: `<iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/playlist/4JkUz4QXTRXaaf2oTPgMbH?utm_source=generator" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`,
+            lumen: `<iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/playlist/6C0op2Rnr00lNLbF7P2Ecp?utm_source=generator" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`
+        };
+
+        // ===== CONFIGURAÇÃO FORMSPREE =====
+        const FORMSPREE_ENDPOINT = "https://formspree.io/f/mdavawgq";
+
+        const quizData = [
+            {
+                number: "1",
+                question: "Qual desses traços comportamentais você reconhece mais em si mesmo?",
+                answers: [
+                    { text: "<strong>Disciplinado e forte</strong> — você se move por código pessoal, confiança e resistência", points: { honoris: 2, veritas: 0, lumen: 0 } },
+                    { text: "<strong>Observador e estratégico</strong> — você lê pessoas e situações antes de agir", points: { honoris: 0, veritas: 2, lumen: 0 } },
+                    { text: "<strong>Criativo e transformador</strong> — você vê possibilidades onde outros veem paredes", points: { honoris: 0, veritas: 0, lumen: 2 } },
+                    { text: "<strong>Protetor e leal</strong> — seu primeiro instinto é cuidar de quem importa", points: { honoris: 1, veritas: 0, lumen: 0 } },
+                    { text: "<strong>Eloquente e calculista</strong> — você fala com intenção, cada palavra conta", points: { honoris: 0, veritas: 1, lumen: 0 } }
+                ]
+            },
+            {
+                number: "2",
+                question: "Das cinco crenças abaixo, qual te move mais profundamente?",
+                answers: [
+                    { text: "<strong>Força de vontade e disciplina</strong> podem moldar qualquer coisa — inclusive a si mesmo", points: { honoris: 2, veritas: 0, lumen: 0 } },
+                    { text: "O mundo funciona através de <strong>sistemas</strong>; quem entende a mecânica, governa", points: { honoris: 0, veritas: 2, lumen: 0 } },
+                    { text: "<strong>Identidade e perspectiva</strong> são tudo; transformar como as pessoas veem muda tudo", points: { honoris: 0, veritas: 0, lumen: 2 } },
+                    { text: "<strong>Honra e sacrifício</strong> definem uma pessoa — você quer deixar legado de integridade", points: { honoris: 2, veritas: 0, lumen: 0 } },
+                    { text: "<strong>Influência silenciosa</strong> é mais poderosa que força óbvia", points: { honoris: 0, veritas: 1, lumen: 1 } }
+                ]
+            },
+            {
+                number: "3",
+                question: "Qual situação faz você se sentir de verdade engajado?",
+                answers: [
+                    { text: "Quando você <strong>supera um limite</strong> físico ou mental, quando conquista através de trabalho puro", points: { honoris: 2, veritas: 0, lumen: 0 } },
+                    { text: "Quando consegue <strong>reunir informações e conectar pontos</strong> que ninguém vê", points: { honoris: 0, veritas: 2, lumen: 0 } },
+                    { text: "Quando <strong>transforma como alguém pensa</strong>, quando cria algo que antes não existia", points: { honoris: 0, veritas: 0, lumen: 2 } },
+                    { text: "Quando <strong>protege alguém</strong>, quando toma responsabilidade por algo maior que você", points: { honoris: 1, veritas: 0, lumen: 0 } },
+                    { text: "Quando <strong>posiciona-se estrategicamente</strong> em uma negociação ou interação social", points: { honoris: 0, veritas: 1, lumen: 0 } }
+                ]
+            },
+            {
+                number: "4",
+                question: "O que você genuinamente teme perder?",
+                answers: [
+                    { text: "<strong>Sua integridade</strong> — a possibilidade de precisar comprometer seus princípios", points: { honoris: 2, veritas: 0, lumen: 0 } },
+                    { text: "<strong>Irrelevância</strong> — ficar fora do jogo, não entender o que está acontecendo", points: { honoris: 0, veritas: 2, lumen: 0 } },
+                    { text: "<strong>Silêncio</strong> — que sua voz, sua visão, não importe a ninguém", points: { honoris: 0, veritas: 0, lumen: 2 } },
+                    { text: "<strong>Fraqueza</strong> — não conseguir proteger o que você ama", points: { honoris: 1, veritas: 0, lumen: 0 } },
+                    { text: "<strong>Exposição</strong> — descoberta de que você não é quem as pessoas acreditam que é", points: { honoris: 0, veritas: 1, lumen: 1 } }
+                ]
+            },
+            {
+                number: "5",
+                question: "Uma crise acontece. Alguém se machuca. Você:",
+                answers: [
+                    { text: "<strong>Assume responsabilidade total</strong> — você falhou em honrar seu código", points: { honoris: 2, veritas: 0, lumen: 0 } },
+                    { text: "<strong>Analisa racionalmente</strong> o que saiu errado e recalibra a estratégia", points: { honoris: 0, veritas: 2, lumen: 0 } },
+                    { text: "<strong>Questiona a narrativa</strong> da situação; há outra forma de ver tudo isso?", points: { honoris: 0, veritas: 0, lumen: 2 } },
+                    { text: "Está lá, <strong>pronto para reparar, proteger e reconstruir</strong>", points: { honoris: 2, veritas: 0, lumen: 0 } },
+                    { text: "Já pensa em como <strong>contar essa história</strong> de forma que mantenha sua posição intacta", points: { honoris: 0, veritas: 1, lumen: 0 } }
+                ]
+            },
+            {
+                number: "6",
+                question: "Quando seus valores colidem com algo que você quer muito:",
+                answers: [
+                    { text: "Seus princípios <strong>não negociam</strong> — você abdica do que quer se for necessário", points: { honoris: 2, veritas: 0, lumen: 0 } },
+                    { text: "Você tenta <strong>encontrar o caminho mais eficiente</strong> que honre ambos", points: { honoris: 0, veritas: 2, lumen: 0 } },
+                    { text: "Você <strong>questiona se seus valores</strong> ainda fazem sentido em novo contexto", points: { honoris: 0, veritas: 0, lumen: 2 } },
+                    { text: "Você <strong>protege seus valores</strong> como protegia quem precisa", points: { honoris: 1, veritas: 0, lumen: 0 } },
+                    { text: "Você <strong>ajusta a narrativa</strong> para que pareça que não há conflito", points: { honoris: 0, veritas: 1, lumen: 0 } }
+                ]
+            },
+            {
+                number: "7",
+                question: "Qual é sua ambição/desejo mais honesto?",
+                answers: [
+                    { text: "<strong>Ser um farol</strong> — símbolo de resiliência, honra e força para sua nação/povo", points: { honoris: 2, veritas: 0, lumen: 0 } },
+                    { text: "<strong>Construir estruturas que perdurem</strong> — deixar sistemas que funcionam melhor", points: { honoris: 0, veritas: 2, lumen: 0 } },
+                    { text: "<strong>Transformar a cultura</strong> — fazer as pessoas enxergarem mundo de forma diferente", points: { honoris: 0, veritas: 0, lumen: 2 } },
+                    { text: "<strong>Proteger os vulneráveis</strong> — deixar legado de segurança e cuidado", points: { honoris: 1, veritas: 0, lumen: 0 } },
+                    { text: "<strong>Ser indispensável</strong> — ocupar posição onde suas palavras movem o mundo", points: { honoris: 0, veritas: 1, lumen: 0 } }
+                ]
+            }
+        ];
+
+        const resultados = {
+            honoris: {
+                name: "HONORIS",
+                lema: "FORTITUDO • DISCIPLINA • HONOR",
+                description: "Embora pareça algo que muitos tomam como garantido, a honra não se trata de algo com o qual se nasce: ela é construída. Através do seu próprio código moral, ou seguindo os valores impostos em seu entorno ao ponto de criar sua reputação como cidadão modelo, a honra é algo que se obtém com o passar do tempo.\n\nDentro da academia real, o processo de obtenção da própria honra é algo que se leva muito a sério. A formação de um líder dentro da casa implica em saber a arte da guerra, mas o que se preza, verdadeiramente, é a disciplina para os tempos de paz. Fortitude, disciplina e honra são os valores que moldam o código de convivência e as expectativas ao redor dos membros.",
+                trueForms: [
+                    { name: "Katniss Everdeen", source: "The Hunger Games", description: "Força, disciplina, honra e sacrifício pessoal. Construiu reputação através de ação, não palavra." },
+                    { name: "Okoye", source: "Black Panther", description: "Lealdade extrema, código de honra rígido, força combinada com integridade. Protege com corpo e mente." }
+                ],
+                countries: [
+                    { name: "Noruega" },
+                    { name: "Tailândia" },
+                    { name: "Coreia do Sul" }
+                ]
+            },
+            veritas: {
+                name: "VERITAS",
+                lema: "RATIO • ORDO + DIPLOMACIA",
+                description: "A trilha mais tradicional de Montbrison, destinada aos estudantes com forte capacidade estratégica, habilidade política e inteligência diplomática.\n\nDescritos como a casa da racionalidade, ordem e diplomacia. Formada por alunos calculistas, observadores e pacientes. Sucessores ao trono, futuros embaixadores, jovens indicados a organizações internacionais, criados em salas onde acordos silenciosos valem mais do que qualquer discurso público.\n\nNavegam em um mundo onde guerras acontecem em tempo real e cúpulas climáticas definem o futuro de nações inteiras. Suas palavras são escolhidas e seus silêncios são intencionais a todo tempo.",
+                trueForms: [
+                    { name: "Miranda Priestly", source: "The Devil Wears Prada", description: "Observadora aguda, estrategista silenciosa, cada palavra é calculada. Governa através de ordem." },
+                    { name: "Olivia Pope", source: "Scandal", description: "Diplomacia refinada, leitura impecável de pessoas, manipulação estratégica do sistema. Influência silenciosa." }
+                ],
+                countries: [
+                    { name: "Singapura" },
+                    { name: "França" },
+                    { name: "Hungria" }
+                ]
+            },
+            lumen: {
+                name: "LUMEN",
+                lema: "ARS + INSPIRATIO • INFLUENTIA",
+                description: "Arte nunca deveria ser fragmentada. Grandes artistas surgem quando diferentes linguagens coexistem, até que se tornem inseparáveis.\n\nFundada para desenvolver artistas e comunicadores completos. Indivíduos preparados não apenas para executar técnica, mas compreender influência, presença, narrativa, comportamento e impacto cultural.\n\nDentro da Lumen, múltiplas áreas coexistem: artes visuais, música, dança, teatro, escrita, cinema, fotografia, direção criativa, performance pública. Para além: produção narrativa, construção de significado, legitimação de tendências e a habilidade de conectar o público a ideias, debates e estilos de vida.",
+                trueForms: [
+                    { name: "Dorian Grey", source: "The Picture of Dorian Gray", description: "Obsessão por beleza e influência, transformação constante, impacto cultural profundo. Identidade como arte viva." },
+                    { name: "Miles Morales", source: "Spider-Verse", description: "Nova perspectiva, identidade em transformação, recusa de narrativa imposta. Arte em movimento." }
+                ],
+                countries: [
+                    { name: "Marrocos" },
+                    { name: "Espanha" },
+                    { name: "Mônaco" }
+                ]
+            }
+        };
+
+        const trilhaDescricoes = {
+            honoris: {
+                title: "HONORIS",
+                lema: "FORTITUDO • DISCIPLINA • HONOR",
+                description: "Embora pareça algo que muitos tomam como garantido, a honra não se trata de algo com o qual se nasce: ela é construída. Através do seu próprio código moral, ou seguindo os valores impostos em seu entorno ao ponto de criar sua reputação como cidadão modelo, a honra é algo que se obtém com o passar do tempo.\n\nDentro da academia real, o processo de obtenção da própria honra é algo que se leva muito a sério. A formação de um líder dentro da casa implica em saber a arte da guerra, mas o que se preza, verdadeiramente, é a disciplina para os tempos de paz."
+            },
+            veritas: {
+                title: "VERITAS",
+                lema: "RATIO • ORDO + DIPLOMACIA",
+                description: "A trilha mais tradicional de Montbrison, destinada aos estudantes com forte capacidade estratégica, habilidade política e inteligência diplomática.\n\nDescritos como a casa da racionalidade, ordem e diplomacia. Formada por alunos calculistas, observadores e pacientes. Seus membros navegam em um mundo onde guerras acontecem em tempo real e cúpulas climáticas definem o futuro de nações inteiras. Suas palavras são escolhidas e seus silêncios são intencionais a todo tempo."
+            },
+            lumen: {
+                title: "LUMEN",
+                lema: "ARS + INSPIRATIO • INFLUENTIA",
+                description: "Arte nunca deveria ser fragmentada. Grandes artistas surgem quando diferentes linguagens coexistem, até que se tornem inseparáveis.\n\nFundada para desenvolver artistas e comunicadores completos. Indivíduos preparados não apenas para executar técnica, mas compreender influência, presença, narrativa, comportamento e impacto cultural. No cenário contemporâneo, comunicar é estruturar desejo, atenção e pertencimento. Influência é poder, sempre."
+            }
+        };
+
+        let currentQuestion = 0;
+        let scores = { honoris: 0, veritas: 0, lumen: 0 };
+        let playerName = "";
+        let selectedAnswers = [];
+        let totalParticipants = localStorage.getItem('montbrison_total') ? parseInt(localStorage.getItem('montbrison_total')) : 1234;
+        let trilhaCounts = {
+            honoris: localStorage.getItem('montbrison_honoris') ? parseInt(localStorage.getItem('montbrison_honoris')) : 234,
+            veritas: localStorage.getItem('montbrison_veritas') ? parseInt(localStorage.getItem('montbrison_veritas')) : 567,
+            lumen: localStorage.getItem('montbrison_lumen') ? parseInt(localStorage.getItem('montbrison_lumen')) : 433
+        };
+
+        function createCelebration() {
+            const particlesContainer = document.getElementById('particles');
+            particlesContainer.innerHTML = '';
+
+            // Estrelas de 5 pontas caindo
+            for (let i = 0; i < 20; i++) {
+                const star5 = document.createElement('div');
+                star5.className = 'particle star';
+                star5.innerHTML = `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="#d4af37"/>
+                </svg>`;
+                star5.style.left = Math.random() * 100 + '%';
+                star5.style.top = '-20px';
+                star5.style.animationDelay = Math.random() * 0.3 + 's';
+                particlesContainer.appendChild(star5);
+            }
+
+            // Estrelas de 4 pontas (cintilantes) caindo
+            for (let i = 0; i < 15; i++) {
+                const star4 = document.createElement('div');
+                star4.className = 'particle star';
+                star4.innerHTML = `<svg viewBox="0 0 24 24" width="12" height="12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2v8h-8l8 8 8-8h-8V2z" fill="#d4af37"/>
+                    <path d="M2 12h8v8l8-8h-8v-8z" fill="#d4af37" opacity="0.7"/>
+                </svg>`;
+                star4.style.left = Math.random() * 100 + '%';
+                star4.style.top = '-20px';
+                star4.style.animationDelay = Math.random() * 0.4 + 's';
+                particlesContainer.appendChild(star4);
+            }
+
+            // Brilhinhos de luz radiantes
+            for (let i = 0; i < 20; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'particle sparkle-burst';
+                sparkle.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="12" cy="12" r="3" fill="#d4af37"/>
+                    <circle cx="12" cy="12" r="7" fill="none" stroke="#d4af37" stroke-width="0.5" opacity="0.7"/>
+                    <circle cx="12" cy="12" r="12" fill="none" stroke="#d4af37" stroke-width="0.3" opacity="0.4"/>
+                    <line x1="12" y1="0" x2="12" y2="4" stroke="#d4af37" stroke-width="0.8" opacity="0.8"/>
+                    <line x1="20" y1="12" x2="24" y2="12" stroke="#d4af37" stroke-width="0.8" opacity="0.8"/>
+                </svg>`;
+                
+                const angle = (Math.PI * 2 * i) / 20;
+                const distance = 120;
+                const startX = window.innerWidth / 2 + Math.cos(angle) * distance;
+                const startY = window.innerHeight / 2 + Math.sin(angle) * distance;
+                
+                sparkle.style.left = startX + 'px';
+                sparkle.style.top = startY + 'px';
+                sparkle.style.animationDelay = Math.random() * 0.6 + 's';
+                particlesContainer.appendChild(sparkle);
+            }
+
+            // Limpar após animação
+            setTimeout(() => {
+                particlesContainer.innerHTML = '';
+            }, 3500);
+        }
+
+        function openModal(trilha) {
+            const descricao = trilhaDescricoes[trilha];
+            const titleElement = document.getElementById('modalTitle');
+            titleElement.textContent = descricao.title;
+            titleElement.classList.remove('honoris', 'veritas', 'lumen');
+            titleElement.classList.add(trilha);
+            
+            document.getElementById('modalLema').textContent = descricao.lema;
+            document.getElementById('modalDesc').textContent = descricao.description;
+            
+            const modal = document.getElementById('modalContent');
+            modal.classList.remove('honoris', 'veritas', 'lumen');
+            modal.classList.add(trilha);
+            
+            document.getElementById('trilhaModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('trilhaModal').classList.remove('active');
+        }
+
+        function proceedToQuiz() {
+            closeModal();
+            scrollToName();
+        }
+
+        function scrollToName() {
+            document.getElementById('welcomeScreen').classList.remove('active');
+            document.getElementById('nameScreen').classList.add('active');
+            document.getElementById('playerName').focus();
+        }
+
+        function startQuiz() {
+            playerName = document.getElementById('playerName').value.trim();
+            if (playerName === "") {
+                playerName = "Jogador";
+            }
+            document.getElementById('nameScreen').classList.remove('active');
+            document.getElementById('quizScreen').classList.add('active');
+            currentQuestion = 0;
+            scores = { honoris: 0, veritas: 0, lumen: 0 };
+            selectedAnswers = [];
+            displayQuestion();
+        }
+
+        function displayQuestion() {
+            const question = quizData[currentQuestion];
+            document.getElementById('questionCounter').textContent = `Pergunta ${question.number} de 7`;
+            document.getElementById('questionText').textContent = question.question;
+            
+            // Mostrar/esconder botão de voltar
+            const backBtn = document.getElementById('backBtn');
+            if (currentQuestion > 0) {
+                backBtn.style.display = 'block';
+            } else {
+                backBtn.style.display = 'none';
+            }
+            
+            const progressPercent = ((currentQuestion) / quizData.length) * 100;
+            document.getElementById('progressFill').style.width = progressPercent + "%";
+
+            const answersContainer = document.getElementById('answersContainer');
+            answersContainer.innerHTML = "";
+
+            question.answers.forEach((answer, index) => {
+                const btn = document.createElement("button");
+                btn.className = "answer-btn";
+                btn.innerHTML = answer.text;
+                btn.onclick = () => selectAnswer(answer.text, answer.points);
+                answersContainer.appendChild(btn);
+            });
+        }
+
+        function previousQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                displayQuestion();
+            }
+        }
+
+        function selectAnswer(answerText, points) {
+            scores.honoris += points.honoris;
+            scores.veritas += points.veritas;
+            scores.lumen += points.lumen;
+            
+            selectedAnswers.push({
+                question: quizData[currentQuestion].question,
+                answer: answerText
+            });
+
+            const buttons = document.querySelectorAll('.answer-btn');
+            buttons.forEach(btn => {
+                btn.classList.add('disabled');
+                if (btn.innerHTML === answerText) {
+                    btn.classList.add('selected');
+                }
+            });
+
+            setTimeout(() => {
+                currentQuestion++;
+                if (currentQuestion < quizData.length) {
+                    displayQuestion();
+                } else {
+                    showResult();
+                }
+            }, 800);
+        }
+
+        function observeElements() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            const elements = document.querySelectorAll('.section-title, .playlist-section, .answers-summary, .true-forms, .countries');
+            elements.forEach(el => {
+                el.style.opacity = '0';
+                observer.observe(el);
+            });
+        }
+
+        // Chamar observer após mostrar resultado
+        function showResult() {
+            document.getElementById('quizScreen').classList.remove('active');
+            document.getElementById('resultScreen').classList.add('active');
+
+            let trilha;
+            if (scores.honoris > scores.veritas && scores.honoris > scores.lumen) {
+                trilha = "honoris";
+            } else if (scores.veritas > scores.lumen) {
+                trilha = "veritas";
+            } else {
+                trilha = "lumen";
+            }
+
+            // Update counts
+            trilhaCounts[trilha]++;
+            totalParticipants++;
+            localStorage.setItem('montbrison_total', totalParticipants);
+            localStorage.setItem('montbrison_' + trilha, trilhaCounts[trilha]);
+
+            const result = resultados[trilha];
+            const trilhaElement = document.getElementById('trilhaName');
+            trilhaElement.textContent = result.name;
+            trilhaElement.classList.add(trilha);
+            
+            document.getElementById('trilhaLema').textContent = result.lema;
+            document.getElementById('trilhaDesc').textContent = result.description;
+
+            // Playlist
+            document.getElementById('playlistContainer').innerHTML = playlists[trilha];
+
+            // Resumo de respostas
+            const summaryContent = document.getElementById('summaryContent');
+            summaryContent.innerHTML = selectedAnswers.map((item, index) => `
+                <div class="answer-item">
+                    <div class="answer-item-q">Pergunta ${index + 1}: ${item.question}</div>
+                    <div class="answer-item-a">${item.answer}</div>
+                </div>
+            `).join("");
+
+            const trueFormsDiv = document.getElementById('trueForms');
+            trueFormsDiv.innerHTML = result.trueForms.map((form, idx) => `
+                <div class="true-form" style="animation-delay: ${0.5 + idx * 0.1}s">
+                    <h4>${form.name}</h4>
+                    <p><strong>${form.source}</strong></p>
+                    <p>${form.description}</p>
+                </div>
+            `).join("");
+
+            const countriesDiv = document.getElementById('countries');
+            countriesDiv.innerHTML = result.countries.map((country, idx) => `
+                <div class="country-card" style="animation-delay: ${0.6 + idx * 0.1}s">
+                    <h4>${country.name}</h4>
+                </div>
+            `).join("");
+
+            // Celebração com estrelas e brilhos
+            createCelebration();
+
+            sendToFormspree(playerName, trilha, scores);
+
+            // Ativar scroll animations
+            setTimeout(() => observeElements(), 300);
+        }
+
+        function toggleSummary() {
+            const content = document.getElementById('summaryContent');
+            const toggle = document.getElementById('summaryToggle');
+            
+            content.classList.toggle('open');
+            toggle.classList.toggle('open');
+        }
+
+        function sendToFormspree(name, trilha, scores) {
+            const data = {
+                _subject: `Novo Resultado de Quiz - ${name}`,
+                name: name,
+                trilha: trilha,
+                honoris_score: scores.honoris,
+                veritas_score: scores.veritas,
+                lumen_score: scores.lumen,
+                timestamp: new Date().toLocaleString()
+            };
+
+            fetch(FORMSPREE_ENDPOINT, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(data)
+            }).catch(error => console.log('Resultado salvo localmente'));
+        }
+
+        function shareResult() {
+            const trilhaName = document.getElementById('trilhaName').textContent;
+            const trilhaLower = trilhaName.toLowerCase();
+            
+            let resultImageUrl = "https://i.imgur.com/XNMGVn4.jpeg";
+            if (trilhaLower === 'veritas') {
+                resultImageUrl = "https://i.imgur.com/rcBtvpi.jpeg";
+            } else if (trilhaLower === 'lumen') {
+                resultImageUrl = "https://i.imgur.com/5oR7Iuo.jpeg";
+            }
+
+            const text = `Minha trilha em Montbrison é ${trilhaName}! Descubra a sua em https://montbrison.netlify.app/`;
+            
+            if (navigator.share) {
+                fetch(resultImageUrl)
+                    .then(res => res.blob())
+                    .then(blob => {
+                        const file = new File([blob], `montbrison-${trilhaLower}.jpeg`, { type: 'image/jpeg' });
+                        navigator.share({
+                            title: 'Minha Trilha em Montbrison',
+                            text: text,
+                            files: [file]
+                        }).catch(() => copyToClipboard(text));
+                    })
+                    .catch(() => {
+                        navigator.share({
+                            title: 'Minha Trilha em Montbrison',
+                            text: text
+                        }).catch(() => copyToClipboard(text));
+                    });
+            } else {
+                const whatsappText = `${text}\n\n[Imagem: ${resultImageUrl}]`;
+                const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(whatsappText)}`;
+                window.open(whatsappUrl, '_blank');
+            }
+        }
+
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                alert('Resultado copiado para a área de transferência!');
+            });
+        }
+
+        function restartQuiz() {
+            currentQuestion = 0;
+            scores = { honoris: 0, veritas: 0, lumen: 0 };
+            playerName = "";
+            selectedAnswers = [];
+            document.getElementById('resultScreen').classList.remove('active');
+            document.getElementById('welcomeScreen').classList.add('active');
+            document.getElementById('playerName').value = "";
+        }
+    </script>
+</body>
+</html>

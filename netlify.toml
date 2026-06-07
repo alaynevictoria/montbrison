@@ -1,0 +1,15 @@
+# Configuração do Netlify para o site de Montbrison
+[build]
+  publish = "."
+
+# Headers para permitir que os HTMLs sejam carregados em iframes
+# do mesmo domínio (necessário para revista.html e quiz.html)
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+
+[[headers]]
+  for = "/"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"

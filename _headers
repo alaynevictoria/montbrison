@@ -1,0 +1,6 @@
+# Permite que os arquivos HTML sejam carregados em iframes do mesmo domínio
+/*.html
+  X-Frame-Options: SAMEORIGIN
+
+/
+  X-Frame-Options: SAMEORIGIN

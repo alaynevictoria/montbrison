@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Royal Académie de Montbrison</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+/* ─── VARIÁVEIS ──────────────────────────── */
+:root{
+  --gold:#d4af37;
+  --gold-light:#e8cc6a;
+  --gold-dim:rgba(212,175,55,.18);
+  --ink:#070708;
+  --ink-2:#111113;
+  --ink-3:#1c1c1f;
+  --paper:#f4f0e8;
+  --white:#fff;
+  --nav-h:64px;
+  --honoris:#2d5016;
+  --honoris-glow:rgba(45,80,22,.5);
+  --veritas:#1e3a8a;
+  --veritas-glow:rgba(30,58,138,.5);
+  --lumen:#6b21a8;
+  --lumen-glow:rgba(107,33,168,.5);
+}
+
+/* ─── RESET ──────────────────────────────── */
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--ink);
+  color:var(--paper);
+  font-family:'Cormorant Garamond',Georgia,serif;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+body.locked{overflow:hidden;}
+
+/* grão */
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  opacity:.04;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ─── NAVBAR ─────────────────────────────── */
+#navbar{
+  position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:900;
+  background:rgba(7,7,8,.88);backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(212,175,55,.2);
+  display:flex;align-items:center;
+  padding:0 clamp(16px,4vw,48px);
+  gap:0;
+}
+.nav-logo{
+  font-family:'Anton',sans-serif;font-size:20px;letter-spacing:.06em;
+  color:var(--gold);text-decoration:none;cursor:pointer;white-space:nowrap;
+  margin-right:auto;transition:opacity .2s;
+}
+.nav-logo:hover{opacity:.8;}
+.nav-logo span{font-family:'Cormorant Garamond';font-style:italic;
+  font-weight:400;font-size:13px;color:rgba(212,175,55,.6);
+  display:block;letter-spacing:.3em;margin-top:-4px;}
+
+.nav-tabs{display:flex;align-items:stretch;height:100%;gap:0;}
+.nav-tab{
+  display:flex;align-items:center;padding:0 clamp(12px,2vw,28px);
+  font-family:'Bebas Neue';letter-spacing:.22em;font-size:13px;
+  color:rgba(255,255,255,.5);cursor:pointer;
+  border-bottom:2px solid transparent;
+  transition:color .22s,border-color .22s;white-space:nowrap;
+  user-select:none;position:relative;
+}
+.nav-tab:hover{color:rgba(212,175,55,.85);}
+.nav-tab.active{color:var(--gold);border-bottom-color:var(--gold);}
+.nav-tab .badge{
+  font-family:'Cormorant Garamond';font-style:italic;font-size:9px;
+  color:rgba(212,175,55,.5);letter-spacing:.15em;
+  position:absolute;top:12px;right:clamp(4px,1vw,10px);
+}
+
+/* mobile nav */
+@media(max-width:640px){
+  .nav-tab{padding:0 10px;font-size:11px;letter-spacing:.14em;}
+  .nav-tab .badge{display:none;}
+}
+
+/* ─── IFRAME SHELL ───────────────────────── */
+#frame-shell{
+  display:none;position:fixed;
+  top:var(--nav-h);left:0;right:0;bottom:0;z-index:50;
+}
+#frame-shell.active{display:block;}
+#mainIframe{
+  width:100%;height:100%;border:none;display:block;
+}
+.frame-overlay{
+  display:none;position:absolute;inset:0;
+  background:var(--ink);z-index:10;
+  align-items:center;justify-content:center;flex-direction:column;gap:20px;
+}
+.frame-overlay.active{display:flex;}
+.overlay-logo{font-family:'Anton';font-size:36px;color:var(--gold);
+  letter-spacing:.06em;animation:breathe 2s ease-in-out infinite;}
+.overlay-sub{font-family:'Bebas Neue';letter-spacing:.4em;font-size:12px;
+  color:rgba(212,175,55,.5);}
+@keyframes breathe{0%,100%{opacity:.7}50%{opacity:1}}
+
+/* ─── EM BREVE ───────────────────────────── */
+#coming-shell{
+  display:none;position:fixed;
+  top:var(--nav-h);left:0;right:0;bottom:0;z-index:50;
+  align-items:center;justify-content:center;flex-direction:column;
+  gap:28px;text-align:center;padding:40px;
+}
+#coming-shell.active{display:flex;}
+.cs-rule{width:80px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);}
+.cs-title{font-family:'Anton';font-size:clamp(32px,6vw,64px);
+  color:var(--gold);letter-spacing:.06em;line-height:1;}
+.cs-sub{font-family:'Cinzel';font-size:13px;letter-spacing:.35em;
+  color:rgba(212,175,55,.55);text-transform:uppercase;}
+.cs-desc{font-family:'Cormorant Garamond';font-style:italic;font-size:clamp(15px,2vw,19px);
+  color:rgba(255,255,255,.45);max-width:38ch;line-height:1.6;}
+
+/* ─── LANDING ────────────────────────────── */
+#landing{padding-top:var(--nav-h);}
+
+/* ── hero ── */
+.hero{
+  min-height:100vh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;
+  padding:80px clamp(20px,6vw,80px) 60px;
+  position:relative;overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;z-index:0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 20%,rgba(212,175,55,.07),transparent 70%),
+    radial-gradient(ellipse 60% 80% at 80% 80%,rgba(30,58,138,.06),transparent 60%),
+    radial-gradient(ellipse 50% 70% at 20% 70%,rgba(45,80,22,.05),transparent 60%);
+}
+.hero-lines{
+  position:absolute;inset:0;z-index:0;opacity:.04;
+  background-image:
+    repeating-linear-gradient(0deg,transparent,transparent 60px,rgba(212,175,55,.6) 60px,rgba(212,175,55,.6) 61px);
+}
+.hero-inner{position:relative;z-index:2;max-width:760px;}
+.hero-logo{
+  width:clamp(80px,14vw,140px);height:auto;
+  margin-bottom:36px;
+  filter:drop-shadow(0 0 30px rgba(212,175,55,.25));
+  animation:logo-in 1.2s ease both;
+}
+@keyframes logo-in{from{opacity:0;transform:scale(.92) translateY(12px)}to{opacity:1;transform:none}}
+.hero-eyebrow{
+  font-family:'Bebas Neue';letter-spacing:.5em;font-size:12px;
+  color:rgba(212,175,55,.6);margin-bottom:20px;
+  animation:fade-up .9s .3s ease both;
+}
+.hero-title{
+  font-family:'Anton';font-size:clamp(40px,8vw,96px);
+  color:var(--white);line-height:.9;letter-spacing:.02em;
+  margin-bottom:24px;
+  animation:fade-up .9s .45s ease both;
+}
+.hero-title em{color:var(--gold);font-style:normal;}
+.hero-sub{
+  font-family:'Cormorant Garamond';font-style:italic;
+  font-size:clamp(18px,2.5vw,24px);color:rgba(255,255,255,.55);
+  line-height:1.55;max-width:52ch;margin:0 auto 44px;
+  animation:fade-up .9s .6s ease both;
+}
+.hero-divider{
+  width:120px;height:1px;margin:0 auto 44px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  animation:fade-up .9s .7s ease both;
+}
+.hero-cta{
+  display:inline-block;
+  font-family:'Bebas Neue';letter-spacing:.3em;font-size:15px;
+  color:var(--ink);background:var(--gold);
+  padding:14px 36px;cursor:pointer;
+  border:none;
+  transition:background .22s,transform .18s;
+  animation:fade-up .9s .8s ease both;
+}
+.hero-cta:hover{background:var(--gold-light);transform:translateY(-2px);}
+.hero-est{
+  position:absolute;bottom:32px;left:50%;transform:translateX(-50%);
+  font-family:'Bebas Neue';letter-spacing:.4em;font-size:11px;
+  color:rgba(212,175,55,.3);z-index:2;white-space:nowrap;
+}
+@keyframes fade-up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+/* ── sobre ── */
+.sobre{
+  padding:clamp(80px,12vw,140px) clamp(20px,8vw,120px);
+  display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,100px);
+  align-items:start;max-width:1200px;margin:0 auto;
+}
+@media(max-width:700px){.sobre{grid-template-columns:1fr;}}
+.sobre-label{
+  font-family:'Bebas Neue';letter-spacing:.4em;font-size:11px;
+  color:rgba(212,175,55,.55);margin-bottom:20px;display:block;
+}
+.sobre-title{
+  font-family:'Anton';font-size:clamp(28px,4.5vw,52px);
+  color:var(--white);line-height:.95;margin-bottom:32px;
+}
+.sobre-title em{color:var(--gold);font-style:normal;}
+.sobre-text{
+  font-size:clamp(15px,1.8vw,18px);line-height:1.75;
+  color:rgba(255,255,255,.55);
+}
+.sobre-text p{margin-bottom:18px;}
+.sobre-text p:last-child{margin-bottom:0;}
+.sobre-rule{
+  width:40px;height:2px;background:var(--gold);
+  margin-bottom:32px;
+}
+.sobre-col2{padding-top:clamp(0px,4vw,60px);}
+.sobre-quote{
+  font-family:'Cinzel';font-size:clamp(13px,1.6vw,16px);
+  color:var(--gold);line-height:1.65;letter-spacing:.04em;
+  padding:28px 32px;border-left:2px solid var(--gold);
+  background:rgba(212,175,55,.04);margin-bottom:32px;
+}
+.sobre-stats{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:8px;}
+.stat-box{padding:20px;border:1px solid rgba(212,175,55,.15);text-align:center;}
+.stat-n{font-family:'Anton';font-size:36px;color:var(--gold);line-height:1;}
+.stat-l{font-family:'Bebas Neue';letter-spacing:.25em;font-size:10px;
+  color:rgba(255,255,255,.4);margin-top:6px;}
+
+/* ── trilhas ── */
+.trilhas{
+  padding:clamp(60px,10vw,120px) clamp(20px,6vw,80px);
+  background:var(--ink-2);position:relative;overflow:hidden;
+}
+.trilhas::before{
+  content:"";position:absolute;inset:0;opacity:.025;
+  background-image:repeating-linear-gradient(90deg,var(--gold) 0 1px,transparent 1px 80px);
+}
+.trilhas-header{text-align:center;margin-bottom:clamp(48px,8vw,80px);}
+.trilhas-eyebrow{font-family:'Bebas Neue';letter-spacing:.45em;font-size:11px;
+  color:rgba(212,175,55,.55);margin-bottom:16px;display:block;}
+.trilhas-title{font-family:'Anton';font-size:clamp(32px,5vw,60px);
+  color:var(--white);letter-spacing:.02em;}
+.trilhas-sub{font-family:'Cormorant Garamond';font-style:italic;
+  font-size:clamp(15px,2vw,19px);color:rgba(255,255,255,.4);
+  margin-top:16px;max-width:48ch;margin-left:auto;margin-right:auto;line-height:1.6;}
+
+.trilhas-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:clamp(16px,3vw,32px);max-width:1100px;margin:0 auto;
+}
+@media(max-width:760px){.trilhas-grid{grid-template-columns:1fr;}}
+
+.trilha-card{
+  position:relative;overflow:hidden;cursor:default;
+  border:1px solid rgba(255,255,255,.06);
+  transition:transform .3s ease,border-color .3s;
+}
+.trilha-card:hover{transform:translateY(-6px);}
+.trilha-card.honoris{border-color:rgba(45,80,22,.35);}
+.trilha-card.honoris:hover{border-color:rgba(45,80,22,.7);box-shadow:0 20px 60px var(--honoris-glow);}
+.trilha-card.veritas{border-color:rgba(30,58,138,.35);}
+.trilha-card.veritas:hover{border-color:rgba(30,58,138,.7);box-shadow:0 20px 60px var(--veritas-glow);}
+.trilha-card.lumen{border-color:rgba(107,33,168,.35);}
+.trilha-card.lumen:hover{border-color:rgba(107,33,168,.7);box-shadow:0 20px 60px var(--lumen-glow);}
+
+.tc-img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;
+  filter:grayscale(.25) brightness(.8);}
+.tc-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 35%,rgba(7,7,8,.95) 80%);
+}
+.tc-body{position:absolute;bottom:0;left:0;right:0;padding:28px 24px;}
+.tc-num{font-family:'Bebas Neue';font-size:11px;letter-spacing:.4em;
+  color:rgba(255,255,255,.3);margin-bottom:10px;display:block;}
+.tc-name{font-family:'Anton';font-size:clamp(26px,3.5vw,38px);
+  color:var(--white);line-height:1;margin-bottom:8px;letter-spacing:.03em;}
+.tc-name.honoris{color:#7ab648;}
+.tc-name.veritas{color:#6e9eeb;}
+.tc-name.lumen{color:#c084fc;}
+.tc-lema{font-family:'Bebas Neue';letter-spacing:.22em;font-size:10px;
+  color:rgba(255,255,255,.4);margin-bottom:16px;}
+.tc-desc{font-family:'Cormorant Garamond';font-style:italic;
+  font-size:clamp(13px,1.5vw,15px);color:rgba(255,255,255,.55);
+  line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;
+  -webkit-box-orient:vertical;overflow:hidden;}
+
+/* ── CTA quiz ── */
+.quiz-cta{
+  padding:clamp(80px,12vw,130px) 20px;text-align:center;
+  position:relative;overflow:hidden;
+}
+.quiz-cta::before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(ellipse 70% 60% at 50% 50%,rgba(212,175,55,.06),transparent 70%);
+}
+.quiz-cta-inner{position:relative;z-index:2;}
+.quiz-cta-rule{width:60px;height:1px;background:var(--gold);margin:0 auto 32px;}
+.quiz-cta-label{font-family:'Bebas Neue';letter-spacing:.4em;font-size:12px;
+  color:rgba(212,175,55,.55);margin-bottom:20px;display:block;}
+.quiz-cta-title{font-family:'Anton';font-size:clamp(28px,5vw,58px);
+  color:var(--white);line-height:.95;margin-bottom:20px;letter-spacing:.02em;}
+.quiz-cta-sub{font-family:'Cormorant Garamond';font-style:italic;
+  font-size:clamp(15px,2vw,20px);color:rgba(255,255,255,.45);
+  max-width:44ch;margin:0 auto 40px;line-height:1.6;}
+.quiz-btn{
+  display:inline-block;font-family:'Bebas Neue';letter-spacing:.3em;font-size:15px;
+  color:var(--ink);background:var(--gold);padding:14px 40px;
+  border:none;cursor:pointer;transition:background .22s,transform .18s;
+}
+.quiz-btn:hover{background:var(--gold-light);transform:translateY(-2px);}
+
+/* ── footer ── */
+footer{
+  padding:clamp(32px,6vw,60px) clamp(20px,6vw,80px);
+  border-top:1px solid rgba(212,175,55,.1);
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:16px;
+}
+.footer-logo{font-family:'Anton';font-size:18px;color:var(--gold);letter-spacing:.05em;}
+.footer-copy{font-family:'Bebas Neue';letter-spacing:.25em;font-size:10px;
+  color:rgba(255,255,255,.2);}
+
+/* reveal on scroll */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease;}
+.reveal.shown{opacity:1;transform:none;}
+</style>
+</head>
+<body>
+
+<!-- ═══ NAVBAR ═══════════════════════════════════════════════════ -->
+<nav id="navbar">
+  <a class="nav-logo" onclick="goHome()">
+    MONTBRISON
+    <span>ROYAL ACADÉMIE</span>
+  </a>
+  <div class="nav-tabs">
+    <div class="nav-tab" data-tab="conclave" onclick="showTab('conclave')">
+      O CONCLAVE
+      <span class="badge">em breve</span>
+    </div>
+    <div class="nav-tab" data-tab="revista" onclick="showTab('revista')">
+      HELLO!
+    </div>
+    <div class="nav-tab" data-tab="quiz" onclick="showTab('quiz')">
+      AS TRILHAS
+    </div>
+    <div class="nav-tab" data-tab="npcs" onclick="showTab('npcs')">
+      NPCs
+      <span class="badge">em breve</span>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══ IFRAME ════════════════════════════════════════════════════ -->
+<div id="frame-shell">
+  <div class="frame-overlay active" id="frameOverlay">
+    <div class="overlay-logo">MONTBRISON</div>
+    <div class="overlay-sub">carregando</div>
+  </div>
+  <iframe id="mainIframe" src="" title="Conteúdo" allowfullscreen
+    allow="autoplay; clipboard-write; encrypted-media; fullscreen"></iframe>
+</div>
+
+<!-- ═══ EM BREVE ══════════════════════════════════════════════════ -->
+<div id="coming-shell">
+  <div class="cs-rule"></div>
+  <div class="cs-title" id="comingTitle">O CONCLAVE</div>
+  <div class="cs-sub">EM BREVE</div>
+  <div class="cs-rule"></div>
+  <div class="cs-desc" id="comingDesc">
+    Esta seção está sendo preparada. Volte em breve.
+  </div>
+</div>
+
+<!-- ═══ LANDING ═══════════════════════════════════════════════════ -->
+<div id="landing">
+
+  <!-- hero -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-lines"></div>
+    <div class="hero-inner">
+      <img src="https://i.imgur.com/7G9Tsb3.png" alt="Montbrison" class="hero-logo">
+      <div class="hero-eyebrow">ROYAL ACADÉMIE DE MONTBRISON · EST. 1926</div>
+      <h1 class="hero-title">O PODER<br>SE <em>APRENDE</em></h1>
+      <div class="hero-divider"></div>
+      <p class="hero-sub">
+        Durante cem anos, herdeiros de coroas, casas aristocráticas e nações
+        atravessaram estes portões. O que une todos eles é simples — e impossível de ignorar.
+      </p>
+      <button class="hero-cta" onclick="showTab('quiz')">DESCOBRIR MINHA TRILHA</button>
+    </div>
+    <div class="hero-est">EST. MCMXXVI · MONTBRISON, FRANCE</div>
+  </section>
+
+  <!-- sobre -->
+  <section class="sobre">
+    <div class="sobre-col1 reveal">
+      <span class="sobre-label">SOBRE A ACADÉMIE</span>
+      <div class="sobre-rule"></div>
+      <h2 class="sobre-title">UMA INSTITUIÇÃO.<br>UM <em>ACORDO</em>.</h2>
+      <div class="sobre-text">
+        <p>Em 1926, quando os grandes impérios começavam a desaparecer do mapa e o poder precisava encontrar novos endereços, um grupo de famílias decidiu que certas coisas não poderiam se perder na transição. Não os títulos — esses o tempo trataria de preservar ou apagar. Mas a capacidade de exercer poder com inteligência, elegância e consequência.</p>
+        <p>Assim nasceu a Royal Académie de Montbrison.</p>
+        <p>Não é uma escola. É um acordo entre famílias que entendem que governar — um país, uma corte, uma narrativa — exige mais do que sobrenome. Exige formação.</p>
+      </div>
+    </div>
+    <div class="sobre-col2 reveal">
+      <div class="sobre-quote">
+        "O que você aprende aqui não está em nenhum currículo. Está nas conversas depois do jantar, nas decisões tomadas em corredores e no silêncio calculado de quem sabe exatamente quando falar."
+      </div>
+      <div class="sobre-stats">
+        <div class="stat-box">
+          <div class="stat-n">100</div>
+          <div class="stat-l">Anos de história</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-n">3</div>
+          <div class="stat-l">Trilhas de formação</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-n">47</div>
+          <div class="stat-l">Países representados</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-n">2026</div>
+          <div class="stat-l">Temporada atual</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- trilhas -->
+  <section class="trilhas">
+    <div class="trilhas-header reveal">
+      <span class="trilhas-eyebrow">FORMAÇÃO</span>
+      <h2 class="trilhas-title">AS TRÊS TRILHAS</h2>
+      <p class="trilhas-sub">Cada herdeiro é admitido em uma das trilhas de acordo com sua vocação, origem e visão de mundo.</p>
+    </div>
+    <div class="trilhas-grid">
+
+      <div class="trilha-card honoris reveal">
+        <img src="https://i.imgur.com/bhZYszi.jpeg" class="tc-img" alt="Honoris">
+        <div class="tc-overlay"></div>
+        <div class="tc-body">
+          <span class="tc-num">TRILHA I</span>
+          <div class="tc-name honoris">HONORIS</div>
+          <div class="tc-lema">FORTITUDO · DISCIPLINA · HONOR</div>
+          <div class="tc-desc">Para os que acreditam que o caráter é a única forma de poder que ninguém pode confiscar. Atletas, líderes militares, herdeiros forjados pela resistência e pelo código pessoal.</div>
+        </div>
+      </div>
+
+      <div class="trilha-card veritas reveal">
+        <img src="https://i.imgur.com/y0hUdXU.png" class="tc-img" alt="Veritas">
+        <div class="tc-overlay"></div>
+        <div class="tc-body">
+          <span class="tc-num">TRILHA II</span>
+          <div class="tc-name veritas">VERITAS</div>
+          <div class="tc-lema">RATIO · ORDO · DIPLOMACIA</div>
+          <div class="tc-desc">Para os que entendem que o mundo funciona através de sistemas — e que quem compreende a mecânica governa. Diplomatas, estrategistas, arquitetos de acordos silenciosos.</div>
+        </div>
+      </div>
+
+      <div class="trilha-card lumen reveal">
+        <img src="https://i.imgur.com/NaToiB9.jpeg" class="tc-img" alt="Lumen">
+        <div class="tc-overlay"></div>
+        <div class="tc-body">
+          <span class="tc-num">TRILHA III</span>
+          <div class="tc-name lumen">LUMEN</div>
+          <div class="tc-lema">ARS · INSPIRATIO · INFLUENTIA</div>
+          <div class="tc-desc">Para os que sabem que influência é poder, e que transformar como o mundo vê é transformar o próprio mundo. Artistas, comunicadores, criadores de narrativa e presença.</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- quiz cta -->
+  <section class="quiz-cta">
+    <div class="quiz-cta-inner reveal">
+      <div class="quiz-cta-rule"></div>
+      <span class="quiz-cta-label">QUIZ DAS TRILHAS</span>
+      <h2 class="quiz-cta-title">QUAL É A SUA<br>FORMAÇÃO?</h2>
+      <p class="quiz-cta-sub">Responda sete perguntas e descubra em qual trilha de Montbrison você seria admitido.</p>
+      <button class="quiz-btn" onclick="showTab('quiz')">COMEÇAR O QUIZ →</button>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-logo">MONTBRISON</div>
+    <div class="footer-copy">© 2026 ROYAL ACADÉMIE DE MONTBRISON · TODOS OS DIREITOS RESERVADOS</div>
+  </footer>
+
+</div><!-- /landing -->
+
+<script>
+(function(){
+'use strict';
+
+var TABS = {
+  conclave: { type:'soon', title:'O CONCLAVE', desc:'A sociedade secreta de Montbrison. Seus segredos serão revelados em breve.' },
+  revista:  { type:'frame', src:'revista.html' },
+  quiz:     { type:'frame', src:'quiz.html', reload:true },
+  npcs:     { type:'soon', title:'NPCs', desc:'Os personagens que habitam Montbrison. Esta seção está sendo preparada.' }
+};
+
+var landing     = document.getElementById('landing');
+var frameShell  = document.getElementById('frame-shell');
+var comingShell = document.getElementById('coming-shell');
+var iframe      = document.getElementById('mainIframe');
+var overlay     = document.getElementById('frameOverlay');
+var body        = document.body;
+var currentTab  = null;
+
+/* ── mostrar aba ── */
+window.showTab = function(id){
+  var tab = TABS[id];
+  if (!tab) return;
+
+  /* atualiza navbar */
+  document.querySelectorAll('.nav-tab').forEach(function(el){
+    el.classList.toggle('active', el.dataset.tab === id);
+  });
+
+  /* esconde tudo */
+  landing.style.display     = 'none';
+  frameShell.classList.remove('active');
+  comingShell.classList.remove('active');
+  body.classList.add('locked');
+  currentTab = id;
+
+  if (tab.type === 'soon'){
+    document.getElementById('comingTitle').textContent = tab.title;
+    document.getElementById('comingDesc').textContent  = tab.desc;
+    comingShell.classList.add('active');
+    return;
+  }
+
+  /* aba com iframe */
+  frameShell.classList.add('active');
+  overlay.classList.add('active');
+  overlay.querySelector('.overlay-sub').textContent = 'carregando';
+
+  /* onload — remove overlay quando o iframe terminar de carregar */
+  var overlayTimer;
+  function hideOverlay(){
+    clearTimeout(overlayTimer);
+    overlay.classList.remove('active');
+  }
+  iframe.onload  = hideOverlay;
+  /* fallback: se onload não disparar em 8s (ex: bloqueio de headers),
+     remove o overlay e exibe aviso sutil */
+  overlayTimer = setTimeout(function(){
+    if (overlay.classList.contains('active')){
+      overlay.querySelector('.overlay-sub').textContent =
+        'Se a aba não abrir, verifique se os arquivos foram upados corretamente';
+    }
+  }, 8000);
+
+  /* seta o src — sempre recarrega o quiz para o splash reaparecer */
+  var targetSrc = tab.src;
+  var currentSrc = iframe.getAttribute('data-loaded') || '';
+  if (tab.reload || currentSrc !== targetSrc){
+    iframe.removeAttribute('data-loaded');
+    iframe.src = targetSrc;
+    iframe.onload = function(){
+      iframe.setAttribute('data-loaded', targetSrc);
+      hideOverlay();
+    };
+  } else {
+    hideOverlay();
+  }
+};
+
+/* ── voltar pra home ── */
+window.goHome = function(){
+  document.querySelectorAll('.nav-tab').forEach(function(el){
+    el.classList.remove('active');
+  });
+  landing.style.display     = '';
+  frameShell.classList.remove('active');
+  comingShell.classList.remove('active');
+  iframe.src = '';
+  body.classList.remove('locked');
+  currentTab = null;
+};
+
+/* ── reveal on scroll ── */
+var observer = new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if (e.isIntersecting){ e.target.classList.add('shown'); observer.unobserve(e.target); }
+  });
+}, { threshold:0.12 });
+document.querySelectorAll('.reveal').forEach(function(el){ observer.observe(el); });
+
+})();
+</script>
+</body>
+</html>
